@@ -1,0 +1,22 @@
+-- Seed topics data
+INSERT INTO topics (name, description, display_order, active) VALUES
+('Arrays', 'Linear data structure that stores elements of the same type in contiguous memory locations', 1, true),
+('Strings', 'Sequence of characters used for text manipulation and pattern matching', 2, true),
+('Linked Lists', 'Linear data structure where elements are stored in nodes with pointers to the next node', 3, true),
+('Stacks', 'LIFO (Last In First Out) data structure for managing ordered elements', 4, true),
+('Queues', 'FIFO (First In First Out) data structure for sequential processing', 5, true),
+('Trees', 'Hierarchical data structure with root node and child nodes', 6, true),
+('Binary Search Trees', 'Ordered tree structure where left child < parent < right child', 7, true),
+('Heaps', 'Complete binary tree satisfying heap property (min-heap or max-heap)', 8, true),
+('Graphs', 'Non-linear data structure consisting of vertices and edges', 9, true),
+('Hash Tables', 'Data structure that maps keys to values for efficient lookup', 10, true),
+('Dynamic Programming', 'Optimization technique breaking problems into overlapping subproblems', 11, true),
+('Recursion', 'Problem-solving approach where function calls itself with simpler inputs', 12, true),
+('Sorting', 'Algorithms to arrange elements in a particular order', 13, true),
+('Searching', 'Algorithms to find specific elements in data structures', 14, true),
+('Bit Manipulation', 'Operations on individual bits for efficient computation', 15, true),
+('Math', 'Mathematical concepts and algorithms', 16, true),
+('Design', 'System design and object-oriented design problems', 17, true),
+('Greedy Algorithms', 'Making locally optimal choices at each step', 18, true),
+('Divide and Conquer', 'Breaking problems into smaller subproblems, solving them, and combining results', 19, true),
+('Backtracking', 'Systematic way to try different sequences of decisions', 20, true);
