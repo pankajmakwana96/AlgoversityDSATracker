@@ -5,6 +5,7 @@ import com.dsaprep.api.entity.User;
 import com.dsaprep.api.exception.UnauthorizedException;
 import com.dsaprep.api.repository.RefreshTokenRepository;
 import com.dsaprep.api.security.JwtTokenProvider;
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,6 +26,7 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final JwtTokenProvider jwtTokenProvider;
+    private final EntityManager entityManager;
 
     @Value("${jwt.refresh-token-expiration}")
     private Long refreshTokenExpiration;
@@ -36,7 +38,10 @@ public class RefreshTokenService {
     public RefreshToken createRefreshToken(User user, String deviceInfo) {
         // Delete existing refresh token if any
         refreshTokenRepository.findByUser(user)
-                .ifPresent(refreshTokenRepository::delete);
+                .ifPresent(existingToken -> {
+                    refreshTokenRepository.delete(existingToken);
+                    entityManager.flush(); // Ensure deletion is committed before insert
+                });
 
         // Generate new refresh token
         String token = jwtTokenProvider.generateRefreshToken(user.getId());

@@ -40,9 +40,18 @@ public class Question extends AuditableEntity {
     @Column(nullable = false, length = 20)
     private Difficulty difficulty;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "topic_id")
-    private Topic topic;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "question_topics",
+        joinColumns = @JoinColumn(name = "question_id"),
+        inverseJoinColumns = @JoinColumn(name = "topic_id"),
+        indexes = {
+            @Index(name = "idx_qt_question", columnList = "question_id"),
+            @Index(name = "idx_qt_topic", columnList = "topic_id")
+        }
+    )
+    @Builder.Default
+    private Set<Topic> topics = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "pattern_id")
@@ -97,5 +106,15 @@ public class Question extends AuditableEntity {
     public void removeCompany(Company company) {
         companies.remove(company);
         company.getQuestions().remove(this);
+    }
+
+    public void addTopic(Topic topic) {
+        topics.add(topic);
+        topic.getQuestions().add(this);
+    }
+
+    public void removeTopic(Topic topic) {
+        topics.remove(topic);
+        topic.getQuestions().remove(this);
     }
 }

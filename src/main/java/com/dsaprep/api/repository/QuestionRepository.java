@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Repository interface for Question entity
@@ -25,9 +26,17 @@ public interface QuestionRepository extends JpaRepository<Question, Long>, JpaSp
     Page<Question> findByIsActiveTrueOrderByCreatedAtDesc(Pageable pageable);
 
     /**
-     * Find questions by topic
+     * Find all active questions sorted by pattern display order, then by difficulty
      */
-    Page<Question> findByTopicIdAndIsActiveTrue(Long topicId, Pageable pageable);
+    @Query("SELECT q FROM Question q LEFT JOIN q.pattern p WHERE q.isActive = true " +
+           "ORDER BY COALESCE(p.displayOrder, 999), q.difficulty, q.id")
+    Page<Question> findAllActiveOrderedByPattern(Pageable pageable);
+
+    /**
+     * Find questions by topic (through Many-to-Many relationship)
+     */
+    @Query("SELECT q FROM Question q JOIN q.topics t WHERE t.id = :topicId AND q.isActive = true")
+    Page<Question> findByTopicIdAndIsActiveTrue(@Param("topicId") Long topicId, Pageable pageable);
 
     /**
      * Find questions by pattern
@@ -56,9 +65,10 @@ public interface QuestionRepository extends JpaRepository<Question, Long>, JpaSp
     Long countByDifficultyAndIsActiveTrue(Difficulty difficulty);
 
     /**
-     * Count questions by topic
+     * Count questions by topic (through Many-to-Many relationship)
      */
-    Long countByTopicIdAndIsActiveTrue(Long topicId);
+    @Query("SELECT COUNT(q) FROM Question q JOIN q.topics t WHERE t.id = :topicId AND q.isActive = true")
+    Long countByTopicIdAndIsActiveTrue(@Param("topicId") Long topicId);
 
     /**
      * Count questions by pattern

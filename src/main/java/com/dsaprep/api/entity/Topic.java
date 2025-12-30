@@ -3,8 +3,8 @@ package com.dsaprep.api.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Entity representing a DSA topic (e.g., Arrays, Trees, Graphs)
@@ -36,9 +36,9 @@ public class Topic {
     @Column(nullable = false)
     private Integer displayOrder = 0;
 
-    @OneToMany(mappedBy = "topic", cascade = CascadeType.ALL, orphanRemoval = false)
+    @ManyToMany(mappedBy = "topics", fetch = FetchType.LAZY)
     @Builder.Default
-    private List<Question> questions = new ArrayList<>();
+    private Set<Question> questions = new HashSet<>();
 
     @Column(nullable = false)
     private Boolean active = true;

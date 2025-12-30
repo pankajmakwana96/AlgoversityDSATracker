@@ -24,6 +24,11 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
     List<Company> findByActiveTrueOrderByDisplayOrderAsc();
 
     /**
+     * Find all companies by active status ordered by display order
+     */
+    List<Company> findAllByActiveOrderByDisplayOrder(Boolean active);
+
+    /**
      * Search companies by name (case-insensitive, partial match)
      */
     List<Company> findByNameContainingIgnoreCaseAndActiveTrue(String name);

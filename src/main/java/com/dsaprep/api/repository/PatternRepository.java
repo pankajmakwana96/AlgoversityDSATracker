@@ -24,6 +24,11 @@ public interface PatternRepository extends JpaRepository<Pattern, Long> {
     List<Pattern> findByActiveTrueOrderByDisplayOrderAsc();
 
     /**
+     * Find all patterns by active status ordered by display order
+     */
+    List<Pattern> findAllByActiveOrderByDisplayOrder(Boolean active);
+
+    /**
      * Check if pattern name exists
      */
     Boolean existsByName(String name);

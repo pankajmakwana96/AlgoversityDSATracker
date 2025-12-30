@@ -76,6 +76,7 @@ public class SecurityConfig {
 
                 // Configure OAuth2 login
                 .oauth2Login(oauth2 -> oauth2
+                        .loginPage("/login")  // Custom login page
                         .authorizationEndpoint(authorization -> authorization
                                 .baseUri("/oauth2/authorize")
                                 .authorizationRequestRepository(httpCookieOAuth2AuthorizationRequestRepository)

@@ -17,6 +17,12 @@ public final class SecurityConstants {
     public static final String[] PUBLIC_URLS = {
         "/api/v1/auth/**",
         "/api/v1/health",
+        "/api/v1/topics/**",          // Public: Browse topics
+        "/api/v1/patterns/**",        // Public: Browse patterns
+        "/api/v1/companies/**",       // Public: Browse companies
+        "/api/v1/questions/**",       // Public: Browse questions (read-only)
+        "/dashboard/**",              // Public: Dashboard UI and APIs
+        "/login",                     // Custom login page
         "/actuator/**",
         "/swagger-ui/**",
         "/api-docs/**",

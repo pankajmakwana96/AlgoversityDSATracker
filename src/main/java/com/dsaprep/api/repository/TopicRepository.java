@@ -24,6 +24,11 @@ public interface TopicRepository extends JpaRepository<Topic, Long> {
     List<Topic> findByActiveTrueOrderByDisplayOrderAsc();
 
     /**
+     * Find all topics by active status ordered by display order
+     */
+    List<Topic> findAllByActiveOrderByDisplayOrder(Boolean active);
+
+    /**
      * Check if topic name exists
      */
     Boolean existsByName(String name);

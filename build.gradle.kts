@@ -32,6 +32,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
     implementation("org.springframework.boot:spring-boot-starter-mail")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 
     // Database
     implementation("org.postgresql:postgresql")
@@ -56,6 +57,10 @@ dependencies {
     // Utilities
     implementation("org.apache.commons:commons-lang3")
     implementation("com.google.guava:guava:32.1.3-jre")
+
+    // Excel Processing
+    implementation("org.apache.poi:poi:5.2.5")
+    implementation("org.apache.poi:poi-ooxml:5.2.5")
 
     // Development Tools
     developmentOnly("org.springframework.boot:spring-boot-devtools")
